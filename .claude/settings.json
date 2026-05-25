@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la /Users/mac/Projects/guidebankend/)",
+      "Read(//Users/mac/Projects/guidebankend/**)"
+    ],
+    "additionalDirectories": [
+      "/Users/mac/Projects/guidebankend/data",
+      "/Users/mac/Projects/guidebankend/services",
+      "/Users/mac/Projects/guidebankend/routers",
+      "/Users/mac/Projects/guidebankend"
+    ]
+  }
+}
