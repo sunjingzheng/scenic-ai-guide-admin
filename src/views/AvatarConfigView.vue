@@ -3,9 +3,12 @@ import { ref, onMounted } from 'vue'
 import { message } from 'ant-design-vue'
 import { SaveOutlined, UndoOutlined } from '@ant-design/icons-vue'
 import { useAdminStore } from '../stores/useAdminStore'
+import { adminApi } from '../api'
+import type { Outfit } from '../types'
 
 const store = useAdminStore()
 const loading = ref(false)
+const outfitList = ref<Outfit[]>([])
 
 const avatarForm = ref({
   outfit: '禅意青绿',
@@ -46,6 +49,7 @@ onMounted(async () => {
         }
       }),
       store.loadTTSConfig().then(() => { ttsForm.value = JSON.parse(JSON.stringify(store.ttsConfig)) }),
+      adminApi.getOutfits().then((list) => { outfitList.value = list }),
     ])
   } finally {
     loading.value = false
@@ -113,10 +117,21 @@ async function handleReset() {
         <a-tab-pane key="basic" tab="基础设置">
           <a-form layout="vertical" style="max-width: 600px;">
             <a-form-item label="服装风格">
-              <a-select v-model:value="avatarForm.outfit">
-                <a-select-option value="禅意青绿">禅意青绿</a-select-option>
-                <a-select-option value="太湖雅白">太湖雅白</a-select-option>
-                <a-select-option value="非遗绛红">非遗绛红</a-select-option>
+              <a-select v-model:value="avatarForm.outfit" placeholder="选择数字人服装">
+                <a-select-option
+                  v-for="outfit in outfitList"
+                  :key="outfit.id"
+                  :value="outfit.name"
+                >
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <img
+                      :src="'http://localhost:8000' + outfit.imageUrl"
+                      :alt="outfit.name"
+                      style="width: 32px; height: 32px; border-radius: 4px; object-fit: cover;"
+                    />
+                    <span>{{ outfit.name }}</span>
+                  </div>
+                </a-select-option>
               </a-select>
             </a-form-item>
             <a-form-item label="默认表情">

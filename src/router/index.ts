@@ -12,6 +12,7 @@ const router = createRouter({
         { path: 'dashboard', name: 'dashboard', component: () => import('../views/DashboardView.vue') },
         { path: 'knowledge', name: 'knowledge', component: () => import('../views/KnowledgeView.vue') },
         { path: 'avatar', name: 'avatar', component: () => import('../views/AvatarConfigView.vue') },
+        { path: 'outfits', name: 'outfits', component: () => import('../views/OutfitManageView.vue') },
         { path: 'feedback', name: 'feedback', component: () => import('../views/FeedbackReportView.vue') },
       ],
     },

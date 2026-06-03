@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { RouterView, useRouter, useRoute } from 'vue-router'
 import {
   DashboardOutlined,
   DatabaseOutlined,
   UserOutlined,
+  SkinOutlined,
   MessageOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
@@ -18,10 +19,11 @@ const menuItems = [
   { key: 'dashboard', path: '/dashboard', icon: DashboardOutlined, label: '数据概览' },
   { key: 'knowledge', path: '/knowledge', icon: DatabaseOutlined, label: '知识库管理' },
   { key: 'avatar', path: '/avatar', icon: UserOutlined, label: '数字人配置' },
+  { key: 'outfits', path: '/outfits', icon: SkinOutlined, label: '服装管理' },
   { key: 'feedback', path: '/feedback', icon: MessageOutlined, label: '反馈报告' },
 ]
 
-const selectedKeys = ref<string[]>([route.path.replace('/', '') || 'dashboard'])
+const selectedKeys = computed(() => [route.path.replace('/', '') || 'dashboard'])
 
 function onMenuClick({ key }: { key: string }) {
   const item = menuItems.find((m) => m.key === key)

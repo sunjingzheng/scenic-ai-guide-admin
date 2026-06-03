@@ -7,6 +7,7 @@ import type {
   TTSConfig,
   AvatarConfig,
   FeedbackItem,
+  Outfit,
 } from '../types'
 
 export const adminApi = {
@@ -51,6 +52,24 @@ export const adminApi = {
   },
   updateFeedback(id: number, status: string, adminNote = ''): Promise<void> {
     return apiPut(`/api/admin/feedbacks/${id}`, { status, adminNote }).then(() => undefined)
+  },
+
+  // Outfits
+  getOutfits(includeInactive = false): Promise<Outfit[]> {
+    return apiGet('/api/outfits', { params: includeInactive ? { include_inactive: true } : {} }).then((r) => r.data)
+  },
+  createOutfit(formData: FormData): Promise<{ ok: boolean; id: number }> {
+    return apiPost('/api/outfits', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    }).then((r) => r.data)
+  },
+  updateOutfit(id: number, formData: FormData): Promise<{ ok: boolean }> {
+    return apiPut(`/api/outfits/${id}`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    }).then((r) => r.data)
+  },
+  deleteOutfit(id: number): Promise<void> {
+    return apiDelete(`/api/outfits/${id}`).then(() => undefined)
   },
 
   // Configs
